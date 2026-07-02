@@ -124,7 +124,8 @@ class PluginState {
         const res = await getRoomInfo(uids);
 
         for (const uid of uids) {
-            const state = res[uid].live_status === 2 ? 0 : res[uid].live_status;
+            const rawStatus = res[uid]?.live_status ?? 0;
+            const state = rawStatus === 2 ? 0 : rawStatus;
 
             this.liveCache[uid] = {
                 live_status: state,
