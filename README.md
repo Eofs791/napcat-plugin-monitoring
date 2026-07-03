@@ -14,3 +14,8 @@
 | `视奸帮助`      | 插件指令帮助        |                    |
 | `视奸[B站UID]`   | 增加视奸              | `视奸397924646`    |
 | `视奸删除 [B站UID]` | 删除视奸，注意UID前加括号 | `视奸删除 397924646` |
+
+## 数据存储
+订阅列表保存在：
+```text
+/home/azureuser/Napcat/opt/QQ/resources/app/app_launcher/napcat/config/plugins/napcat-plugin-monitoring/monitor.json
