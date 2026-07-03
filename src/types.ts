@@ -63,7 +63,7 @@ export type LiveCache = Record<
     string,
     {
         live_status: number;
-        live_time: number;
+        live_time: string;
     }>;
 
 
@@ -73,7 +73,7 @@ export type RoomInfo = {
     area_v2_name: string;
     cover_from_user: string;
     live_status: number;
-    live_time: number;
+    live_time: string;
     title: string;
     uname: string;
 }

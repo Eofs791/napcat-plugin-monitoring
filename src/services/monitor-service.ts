@@ -43,21 +43,43 @@ export async function monitor(ctx: NapCatPluginContext) {
             if (isOldLive === isNewLive) continue;
 
             ctx.logger.info(`检测到B站用户${uid}的直播状态变动`);
-            const text = `视奸小助手提醒您：${roomInfo.uname}${newState === 1 ? '开播' : '下播'}了`;
-            const message: OB11PostSendMsg['message'] = [
-                {
-                    type: OB11MessageDataType.text,
-                    data: {
-                        text: text
+
+            let message: OB11PostSendMsg['message'];
+
+            if (newState === 1) {
+                const text = `[= 视奸模块 =]\n${roomInfo.uname}正在直播「${roomInfo.title}」\n直播间地址：https://live.bilibili.com/${uid}`;
+
+                message = [
+                    {
+                        type: OB11MessageDataType.image,
+                        data: {
+                            file: roomInfo.cover_from_user
+                        }
+                    },
+                    {
+                        type: OB11MessageDataType.text,
+                        data: {
+                            text: text
+                        }
                     }
-                },
-                {
-                    type: OB11MessageDataType.image,
-                    data: {
-                        file: roomInfo.cover_from_user
+                ];
+            } else {
+                const now = new Date();
+                const liveTime = new Date(roomInfo.live_time.replace(/-/g, '/'));
+                const duration = now.getTime() - liveTime.getTime();
+                const durationText = formatDuration(duration);
+
+                const text = `[= 视奸模块 =]\nn${roomInfo.uname}已下播，本次直播时长${durationText}`;
+
+                message = [
+                    {
+                        type: OB11MessageDataType.text,
+                        data: {
+                            text: text
+                        }
                     }
-                }
-            ];
+                ];
+            }
 
             for (const groupId of data[uid].groups) {
                 await sendGroupMessage(ctx, groupId, message);
@@ -89,4 +111,16 @@ export async function getRoomInfo(uids: number[]): Promise<RoomInfoList> {
     );
 
     return res.data.data;
+}
+
+function formatDuration(ms: number): string {
+    const totalSeconds = Math.floor(ms / 1000);
+    const hours = Math.floor(totalSeconds / 3600);
+    const minutes = Math.floor((totalSeconds % 3600) / 60);
+
+    const parts: string[] = [];
+    if (hours > 0) parts.push(`${hours}小时`);
+    parts.push(`${minutes}分钟`);
+
+    return parts.join('');
 }
