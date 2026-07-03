@@ -18,4 +18,4 @@
 ## 数据存储
 订阅列表保存在：
 ```text
-/home/azureuser/Napcat/opt/QQ/resources/app/app_launcher/napcat/config/plugins/napcat-plugin-monitoring/monitor.json
+Napcat/opt/QQ/resources/app/app_launcher/napcat/config/plugins/napcat-plugin-monitoring/monitor.json
