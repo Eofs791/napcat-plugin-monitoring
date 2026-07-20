@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="https://p2.music.126.net/AyOZCkH55VboMessdJnXGg==/109951170067309376.jpg" width="180" height="180" style="border-radius: 50%;" alt="Monitoring">
+  <img src="./monitoring.jpg" width="180" height="180" style="border-radius: 50%;" alt="Monitoring">
 </p>
 
 <div align="center">
@@ -7,6 +7,9 @@
 # napcat-plugin-monitoring
 ❤️见崎喵的视奸拓展模块，每60s进行一次视奸哦❤️
 </div>
+
+## 食用方法
+下载release中的`napcat-plugin-monitoring.zip`，解压后放在目录`Napcat/opt/QQ/resources/app/app_launcher/napcat/plugins/napcat-plugin-monitoring`
 
 ## 指令
 | 指令            | 说明                    | 示例             |
