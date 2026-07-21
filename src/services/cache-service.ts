@@ -9,7 +9,7 @@ export async function refreshCache() {
 
         cache[uid] = {
             live_status: 0,
-            live_time: '0'
+            live_time: 0
         }
     }
 }

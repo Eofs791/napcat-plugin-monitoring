@@ -66,7 +66,7 @@ export async function monitor(ctx: NapCatPluginContext) {
                     ];
                 } else {
                     const now = new Date();
-                    const liveTime = new Date(roomInfo.live_time.replace(/-/g, '/'));
+                    const liveTime = new Date(roomInfo.live_time);
                     const duration = now.getTime() - liveTime.getTime();
                     const durationText = formatDuration(duration);
 
@@ -93,7 +93,7 @@ export async function monitor(ctx: NapCatPluginContext) {
             ctx.logger.debug('视奸完毕');
         } catch (error) {
             const errorMsg = error instanceof Error ? error.stack || error.message : String(error);
-            await sendPrivateMessage(ctx, 2176089357, `[= 监控模块异常 =]\n程序出现错误，循环已被保护。\n错误信息:\n${errorMsg}`)
+            await sendPrivateMessage(ctx, 2176089357, `[= 视奸模块异常 =]\n程序出现错误，循环已被保护。\n错误信息:\n${errorMsg}`)
         }
         await sleep(60_000);
 
