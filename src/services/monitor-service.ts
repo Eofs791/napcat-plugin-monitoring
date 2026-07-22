@@ -65,9 +65,7 @@ export async function monitor(ctx: NapCatPluginContext) {
                         }
                     ];
                 } else {
-                    const now = new Date();
-                    const liveTime = new Date(roomInfo.live_time);
-                    const duration = now.getTime() - liveTime.getTime();
+                    const duration = Date.now() - roomInfo.live_time * 1000;
                     const durationText = formatDuration(duration);
 
                     const text = `[= 视奸模块 =]\nn${roomInfo.uname}已下播，本次直播时长${durationText}`;
