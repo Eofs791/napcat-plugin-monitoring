@@ -35,13 +35,12 @@ export async function monitor(ctx: NapCatPluginContext) {
                 const newState = roomInfo?.live_status ?? 0;
                 const oldState = cache[uid].live_status ?? 0;
 
+                if (newState === oldState) continue;
+
+                const oldLiveTime = cache[uid].live_time;
+
                 cache[uid].live_status = newState;
                 cache[uid].live_time = roomInfo.live_time;
-
-                const isOldLive = oldState === 1;
-                const isNewLive = newState === 1;
-
-                if (isOldLive === isNewLive) continue;
 
                 ctx.logger.info(`检测到B站用户${uid}的直播状态变动`);
 
@@ -65,7 +64,7 @@ export async function monitor(ctx: NapCatPluginContext) {
                         }
                     ];
                 } else {
-                    const duration = Date.now() - roomInfo.live_time * 1000;
+                    const duration = Date.now() - oldLiveTime * 1000;
                     const durationText = formatDuration(duration);
 
                     const text = `[= 视奸模块 =]\nn${roomInfo.uname}已下播，本次直播时长${durationText}`;
