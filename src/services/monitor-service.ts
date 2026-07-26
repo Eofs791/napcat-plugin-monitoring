@@ -67,7 +67,7 @@ export async function monitor(ctx: NapCatPluginContext) {
                     const duration = Date.now() - oldLiveTime * 1000;
                     const durationText = formatDuration(duration);
 
-                    const text = `[= 视奸模块 =]\nn${roomInfo.uname}已下播，本次直播时长${durationText}`;
+                    const text = `[= 视奸模块 =]\n${roomInfo.uname}已下播，本次直播时长${durationText}`;
 
                     message = [
                         {
