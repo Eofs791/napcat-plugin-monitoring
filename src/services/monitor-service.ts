@@ -47,7 +47,7 @@ export async function monitor(ctx: NapCatPluginContext) {
                 let message: OB11PostSendMsg['message'];
 
                 if (newState === 1) {
-                    const text = `[= 视奸模块 =]\n${roomInfo.uname}正在直播「 ${roomInfo.title} 」\n\nhttps://live.bilibili.com/${uid}`;
+                    const text = `[= 视奸模块 =]\n${roomInfo.uname}正在直播「 ${roomInfo.title} 」\n\nhttps://live.bilibili.com/${roomInfo.room_id}`;
 
                     message = [
                         {

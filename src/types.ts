@@ -70,6 +70,7 @@ export type LiveCache = Record<
 export type RoomInfoList = Record<string, RoomInfo>;
 
 export type RoomInfo = {
+    room_id: number;
     area_v2_name: string;
     cover_from_user: string;
     live_status: number;
